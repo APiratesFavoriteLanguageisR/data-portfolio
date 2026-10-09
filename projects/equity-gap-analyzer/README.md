@@ -10,7 +10,7 @@
 
 ## Overview
 
-This Google 5-day Generative AI Agents course capstone project implements an Equity Gap Analyzer as a multi-agent system that identifies and explains differences in student outcomes across demographic subgroups. Built using the Google AI Developer Kit (ADK) and Gemini 2.5 Flash, the system analyzes the public StudentsPerformance dataset to surface equity gaps in math, reading, and writing scores across subgroups such as gender, race/ethnicity, parental education level, lunch status, and test preparation course completion. The system produces structured, human-readable equity reports suitable for school leaders and education researchers.
+This Google 5-day Generative AI Agents course capstone project implements an Equity Gap Analyzer as a multi-agent system that identifies and explains differences in student outcomes across demographic subgroups. Built using the Google Agent Development Kit (ADK) and Gemini 2.5 Flash, the system analyzes the public StudentsPerformance dataset to surface equity gaps in math, reading, and writing scores across subgroups such as gender, race/ethnicity, parental education level, lunch status, and test preparation course completion. The system produces structured, human-readable equity reports suitable for school leaders and education researchers.
 
 ---
 
