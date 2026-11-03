@@ -19,7 +19,7 @@ without modifying configuration files.
 
 Example execution:
 
-python main.py --start_date 2022-01-01 --end_date 2022-01-31
+python -m src.main --source bigquery
 """
 
 import argparse
@@ -64,6 +64,14 @@ def parse_args():
         "--dataset_id",
         type=str,
         help="BigQuery dataset ID"
+    )
+    
+    argparser.add_argument(
+        "--source",
+        type=str,
+        choices=["public", "bigquery"],
+        help="Data source: 'public' (no account, downloads from NYC TLC) "
+            "or 'bigquery' (requires GCP credentials). Overrides config."
     )
     
     argparser.add_argument(
@@ -170,6 +178,9 @@ def merge_config(configs: dict, args: argparse.Namespace):
         
     if args.dataset_id is not None:
         merged["gcp"]["dataset_id"] = args.dataset_id
+
+    if args.source is not None:
+        merged["source"]["type"] = args.source
         
     if args.bq_public_table is not None:
         merged["source"]["bq_public_table"] = args.bq_public_table

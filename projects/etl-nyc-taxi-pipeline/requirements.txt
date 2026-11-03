@@ -1,21 +1,6 @@
-# BigQuery extract + load
-google-cloud-bigquery==3.41.0
-
-# High-throughput BigQuery reads (fast .to_dataframe() on large tables)
-google-cloud-bigquery-storage==2.37.0
-
-google-api-python-client==2.70.0
-
-
-
-# BigQuery -> pandas type mapping (required by .to_dataframe())
-db-dtypes==1.5.1
-
-# Data transformation
+# Public path dependencies — no cloud account required.
+# Installs cleanly on all platforms (no gRPC, no WinError 206 risk).
+#   pip install -r requirements.txt
 pandas==2.3.3
-
-# Parquet output
 pyarrow==23.0.1
-
-# Config parsing
 PyYAML==6.0.3

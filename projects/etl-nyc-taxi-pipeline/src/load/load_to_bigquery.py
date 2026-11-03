@@ -11,7 +11,6 @@ Note: Ensure that the Google Cloud credentials are properly set up in the enviro
 and that the BigQuery API is enabled for the project.
 """
 
-from google.cloud import bigquery
 import logging
 
 def load_to_bigquery(df, config):
@@ -44,6 +43,10 @@ def load_to_bigquery(df, config):
     -------
     None
     """
+    
+    # Imported lazily so non-BigQuery runs don't require the library.
+    from google.cloud import bigquery
+    
     try:
         logging.info(f"Loading data into {config['gcp']['project_id']}.{config['gcp']['dataset_id']}.{config['gcp']['table_id']}")
         logging.info(f"Project ID from config: {config['gcp']['project_id']}")

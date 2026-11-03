@@ -4,6 +4,8 @@ gcp:
   table_id: "yellow_trips"
 
 source:
+  type: "public"          # "public" (no account, default) or "bigquery"
+  public_url: "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2022-01.parquet"
   bq_public_table: "bigquery-public-data.new_york_taxi_trips.tlc_yellow_trips_2022"
   start_date: "2022-01-01"
   end_date: "2022-01-31"

@@ -24,7 +24,6 @@ databases) to be added in the future without modifying the orchestration
 logic in `main.py`.
 """
 
-from google.cloud import bigquery
 import logging
 
 
@@ -44,6 +43,9 @@ def extract_data(config: dict):
     pandas.DataFrame
         DataFrame containing extracted dataset.
     """
+    # Imported here (not at module top) so the public/no-account path can
+    # run without the google-cloud-bigquery package installed at all.
+    from google.cloud import bigquery
     
     logging.info(f"Extracting data from {config['source']['bq_public_table']}"
         f" for date range {config['source']['start_date']} "

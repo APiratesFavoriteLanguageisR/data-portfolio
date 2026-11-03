@@ -1,0 +1,13 @@
+# BigQuery path dependencies — install IN ADDITION to requirements.txt:
+#   pip install -r requirements.txt -r requirements-bigquery.txt
+#
+# On restricted Windows, enable long paths first (see README) or the
+# google-cloud-bigquery install may fail with WinError 206.
+#
+# Only direct dependencies are pinned; transitive google-* packages are
+# left for pip to resolve to versions compatible with google-cloud-bigquery.
+google-cloud-bigquery==3.47.0
+google-cloud-bigquery-storage==2.37.0
+google-api-python-client==2.70.0
+pandas-gbq==0.26.1
+db-dtypes==1.5.1

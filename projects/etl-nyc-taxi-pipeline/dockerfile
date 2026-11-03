@@ -1,24 +1,22 @@
 # Slim base: small image, Linux (no Windows path-length limit), pinned for reproducibility
 FROM python:3.12-slim
 
-# Avoid interactive prompts, ensure clean Python behavior in containers
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
-# Work inside a dedicated directory
 WORKDIR /app
 
-# Install dependencies FIRST, as their own layer, so code changes don't
-# invalidate the (slow) dependency install on every rebuild.
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Install BOTH dependency sets. Linux has no path-length limit, so the
+# BigQuery/gRPC stack that causes WinError 206 on restricted Windows
+# installs cleanly here. This lets the container run either data source.
+COPY requirements.txt requirements-bigquery.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -r requirements-bigquery.txt
 
 # Now copy the application code
 COPY src/ ./src/
 
-# The pipeline expects config.yaml and the service-account key at runtime,
-# both MOUNTED as volumes (see docker run command), never copied into the image.
-# GOOGLE_APPLICATION_CREDENTIALS points at the mounted key path inside the container.
+# config.yaml and the service-account key are MOUNTED at runtime (never baked in).
+# For the BigQuery path, GOOGLE_APPLICATION_CREDENTIALS points at the mounted key.
+# For the public path, no credentials are needed.
 
-# Run the pipeline
 CMD ["python", "-m", "src.main"]
