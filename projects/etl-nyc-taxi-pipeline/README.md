@@ -9,7 +9,7 @@ This project implements a modular, config-driven ETL pipeline using NYC taxi tri
 
 The pipeline supports two interchangeable data sources, selectable at runtime:
 
-- **Public (default):** downloads the raw monthly Parquet file directly from the NYC TLC's public host. No cloud account or credentials required — clone and run.
+- **Public (default):** downloads the raw monthly Parquet file directly from the NYC TLC's public host. No cloud account or credentials required, just clone and run.
 - **BigQuery (optional):** extracts from Google's BigQuery public dataset and loads results back to a BigQuery table. Demonstrates cloud-warehouse integration; requires a GCP project and credentials.
 
 Both paths apply the same cleaning, validation, and enrichment transformations and write an analytics-ready Parquet file. The source is swapped via a single config value or CLI flag, with no change to downstream stages.
@@ -141,7 +141,7 @@ This issue highlighted the importance of:
 3. Copy the example configuration file:
    `cp config/config.example.yaml config/config.yaml`
 
-### Option A — Public source (no account required)
+### Option A: Public source (no account required)
 
 This is the default path. It downloads NYC taxi data directly from the public TLC host.
 
@@ -151,9 +151,9 @@ This is the default path. It downloads NYC taxi data directly from the public TL
 5. Run the pipeline (public is the default source):
    `python -m src.main`
 
-That's it — no credentials, no cloud account. The pipeline downloads the data, transforms it, and writes an analytics-ready Parquet file.
+That's it. No credentials, no cloud account. The pipeline downloads the data, transforms it, and writes an analytics-ready Parquet file.
 
-### Option B — BigQuery source (optional, demonstrates cloud integration)
+### Option B: BigQuery source (optional, demonstrates cloud integration)
 
 6. Install the BigQuery dependencies in addition to the base set:
    `pip install -r requirements.txt -r requirements-bigquery.txt`
