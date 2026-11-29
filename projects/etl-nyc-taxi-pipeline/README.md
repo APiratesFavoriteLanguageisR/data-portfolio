@@ -178,8 +178,17 @@ The container installs both dependency sets, so it can run either source. Becaus
 First, make sure docker is running on your machine, then build the image:
 `docker build -t nyc-taxi-etl .`
 
-Run the public path (no credentials needed):
-`docker run --rm -v /path/to/config.yaml:/app/config/config.yaml nyc-taxi-etl`
+From the `etl-nyc-taxi-pipeline/` folder:
+
+**Windows (PowerShell)**
+```powershell
+docker run --rm -v "${PWD}\config\config.yaml:/app/config/config.yaml" nyc-taxi-etl
+```
+
+**macOS / Linux**
+```bash
+docker run --rm -v "$(pwd)/config/config.yaml:/app/config/config.yaml" nyc-taxi-etl
+```
 
 Run the BigQuery path (mount your service-account key):
 `docker run --rm -v /path/to/config.yaml:/app/config/config.yaml -v /path/to/key.json:/app/creds/key.json -e GOOGLE_APPLICATION_CREDENTIALS=/app/creds/key.json nyc-taxi-etl --source bigquery`
