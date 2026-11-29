@@ -175,7 +175,7 @@ That's it. No credentials, no cloud account. The pipeline downloads the data, tr
 
 The container installs both dependency sets, so it can run either source. Because it runs on Linux, it is not affected by the Windows `WinError 206` path-length issue.
 
-Build the image:
+First, make sure docker is running on your machine, then build the image:
 `docker build -t nyc-taxi-etl .`
 
 Run the public path (no credentials needed):
