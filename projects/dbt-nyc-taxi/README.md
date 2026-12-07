@@ -50,7 +50,7 @@ A lineage graph screenshot can be seen below:
 - Create and activate a virtual environment (recommended, keeps dependencies isolated):
   - `python -m venv .venv`
   - `.venv\Scripts\activate` (Windows) or `source .venv/bin/activate` (Mac/Linux)
-- Python 3.9+
+- Have Python 3.9+ installed.
 - Install dbt v2 via `pip install dbt` (installation docs: https://docs.getdbt.com/)
 - Install project dependencies with `pip install -r requirements.txt`
 - Configure your dbt profile: copy `profiles.example.yml` to `~/.dbt/profiles.yml` and fill in your values
