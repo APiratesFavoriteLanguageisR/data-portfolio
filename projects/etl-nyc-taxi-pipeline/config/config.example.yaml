@@ -24,6 +24,7 @@ transform:
     - "dropoff_datetime"
     - "passenger_count"
     - "trip_distance"
+    - "rate_code"
 
   numeric_columns:
     - "fare_amount"

@@ -27,7 +27,7 @@ _TLC_TO_PIPELINE_COLUMNS = {
     "VendorID": "vendor_id",
     "tpep_pickup_datetime": "pickup_datetime",
     "tpep_dropoff_datetime": "dropoff_datetime",
-    "RatecodeID": "ratecode_id",
+    "RatecodeID": "rate_code",
     "PULocationID": "pickup_location_id",
     "DOLocationID": "dropoff_location_id",
 }
