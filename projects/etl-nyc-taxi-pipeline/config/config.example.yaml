@@ -25,6 +25,8 @@ transform:
     - "passenger_count"
     - "trip_distance"
     - "rate_code"
+    - "data_file_year"
+    - "data_file_month"
 
   numeric_columns:
     - "fare_amount"
