@@ -54,11 +54,20 @@ def extract_data(config: dict) -> pd.DataFrame:
         DataFrame matching the BigQuery extractor's schema.
     """
     url = config["source"]["public_url"]
-    logging.info(f"Downloading public TLC data from: {url}")
+    
+    start = pd.Timestamp(config["source"]["start_date"])
+    end = pd.Timestamp(config["source"]["end_date"])
+    
+    if start.month != end.month or start.year != end.year:
+        raise ValueError(
+            f"Public source extractor only supports a single month; "
+            f"start_date={start.date()} and end_date={end.date()} are not in the same month."
+        )
 
+    logging.info(f"Downloading public TLC data from: {url}")
+    
     # pandas reads Parquet directly from an HTTPS URL (via the configured engine)
     data = pd.read_parquet(url, engine=config.get("parquet_engine", "pyarrow"))
-    logging.info(f"Downloaded {len(data):,} rows from public source.")
 
     # Normalize TLC column names to the schema the pipeline expects
     data = data.rename(columns=_TLC_TO_PIPELINE_COLUMNS)
@@ -72,12 +81,18 @@ def extract_data(config: dict) -> pd.DataFrame:
 
     # Filter to the configured date range (the raw file is a whole month,
     # but filtering keeps behavior identical to the BigQuery WHERE clause)
-    start = pd.Timestamp(config["source"]["start_date"])
-    end = pd.Timestamp(config["source"]["end_date"])
+    
     data = data[
-        (data["pickup_datetime"] >= start) & (data["pickup_datetime"] <= end)
+        (data["pickup_datetime"] >= start) & (data["pickup_datetime"] < end + pd.Timedelta(days=1))
     ]
+    data = data.reset_index(drop=True)
+    
     logging.info(f"Rows after date filter: {len(data):,}")
+    
+    # Create missing columns for year and month to match the BigQuery extractor's output
+    # data_file_year and data_file_month are derived from start_date, not from the data itself, to match the BigQuery extractor's behavior
+    data['data_file_year'] = start.year
+    data['data_file_month'] = start.month
 
     logging.info("Sample of extracted data:")
     logging.info(f"\n{data.head(5)}")

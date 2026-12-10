@@ -25,6 +25,7 @@ logic in `main.py`.
 """
 
 import logging
+import datetime
 
 
 def extract_data(config: dict):
@@ -58,17 +59,28 @@ def extract_data(config: dict):
     # The project acts as the execution context for queries.
     logging.info(f"Initializing BigQuery client for project: {config['gcp']['project_id']}")
     client = bigquery.Client(project=config["gcp"]["project_id"])
+    
+    start_date = datetime.date.fromisoformat(config["source"]["start_date"])
+    end_date = datetime.date.fromisoformat(config["source"]["end_date"])
         
     # Construct SQL query to extract filtered taxi records.
     query = f"""
         SELECT *
         FROM `{config['source']['bq_public_table']}`
-        WHERE pickup_datetime BETWEEN TIMESTAMP('{config['source']['start_date']}') AND TIMESTAMP('{config['source']['end_date']}')
+        WHERE pickup_datetime >= TIMESTAMP(@start_date)
+            AND pickup_datetime <  TIMESTAMP_ADD(TIMESTAMP(@end_date), INTERVAL 1 DAY)
     """
     logging.info("Executing BigQuery extraction query.")
     
     # Execute the query and fetch results
-    query_job = client.query(query)
+    job_config = bigquery.QueryJobConfig(
+        query_parameters=[
+            bigquery.ScalarQueryParameter("start_date", "DATE", start_date),
+            bigquery.ScalarQueryParameter("end_date", "DATE", end_date),
+        ]
+    )
+
+    query_job = client.query(query, job_config=job_config)
     data = query_job.to_dataframe()
     
     logging.info(
