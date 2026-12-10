@@ -30,6 +30,7 @@ _TLC_TO_PIPELINE_COLUMNS = {
     "RatecodeID": "rate_code",
     "PULocationID": "pickup_location_id",
     "DOLocationID": "dropoff_location_id",
+    "improvement_surcharge": "imp_surcharge",
 }
 
 
