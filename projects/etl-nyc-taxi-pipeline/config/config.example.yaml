@@ -33,7 +33,6 @@ transform:
 
   drop_columns:
     - "store_and_fwd_flag"
-    - "ratecode_id"
 
 filename:
   raw: "raw_yellow_trips_{start_date}_to_{end_date}.parquet"
@@ -41,6 +40,6 @@ filename:
   mart: "mart_yellow_trips_{start_date}_to_{end_date}.parquet"
 
 output:
-  output_path: "test_path/etl-nyc-taxi-pipeline/"
+  output_path: "output/"
 
 parquet_engine: "pyarrow"

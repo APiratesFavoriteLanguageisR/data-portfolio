@@ -182,15 +182,21 @@ From the `etl-nyc-taxi-pipeline/` folder:
 
 **Windows (PowerShell)**
 ```powershell
-docker run --rm -v "${PWD}\config\config.yaml:/app/config/config.yaml" nyc-taxi-etl
+docker run --rm `
+  -v "${PWD}\config\config.yaml:/app/config/config.yaml" `
+  -v "${PWD}\output:/app/output" `
+  nyc-taxi-etl
 ```
 
 **macOS / Linux**
 ```bash
-docker run --rm -v "$(pwd)/config/config.yaml:/app/config/config.yaml" nyc-taxi-etl
+docker run --rm \
+  -v "$(pwd)/config/config.yaml:/app/config/config.yaml" \
+  -v "$(pwd)/output:/app/output" \
+  nyc-taxi-etl
 ```
 
-Run the BigQuery path (mount your service-account key):
+To run the BigQuery path (mount your service-account key):
 `docker run --rm -v /path/to/config.yaml:/app/config/config.yaml -v /path/to/key.json:/app/creds/key.json -e GOOGLE_APPLICATION_CREDENTIALS=/app/creds/key.json nyc-taxi-etl --source bigquery`
 
 
